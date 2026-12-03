@@ -1,0 +1,1194 @@
+================================================================================
+DSNE — DIRECTIONAL STRUCTURED NUMBER ECOLOGY
+An Overview of the Framework, Constants, Families, and Arc Structure
+================================================================================
+Alan Cyr / Wolf13 — CYR Technologies, Chicago
+Version 6.0 — 2026-12-02  (Arc 71 Position 4; Cross-Triplet Cube Law;
+                            Families {147,258,369} as 3×3 F/M/L positional grid;
+                            delta=6=TC per-family invariant; counting law;
+                            Tesla-completeness DR image ⊆{3,6,9};
+                            Lean4 machine-verified live.lean-lang.org v4.37.0-rc2;
+                            Zero anchor note — Add.1069 pending)
+================================================================================
+
+WHAT IS DSNE?
+
+Directional Structured Number Ecology (DSNE) is a mathematical framework
+developed by Alan Cyr that maps the deep periodic and structural relationships
+embedded in digital root (DR) arithmetic, Fibonacci sequences, Lucas numbers,
+and their interactions with fundamental physical and geometric constants.
+
+DSNE treats numbers not as isolated quantities but as members of ecological
+"families" defined by their digital root identity, organized along a repeating
+arc of period 15. The framework reveals that sequences of seemingly unrelated
+constants — the speed of light, the circle, the solar year, Fibonacci numbers,
+Lucas numbers, Mersenne primes — share a common structural grammar expressible
+through digital root arithmetic.
+
+The formal proof development is maintained in Lean4 and lives in this
+repository. The addenda corpus (text files) contains the discovered laws and
+identities that the Lean4 proofs formalize.
+
+================================================================================
+PART I — CORE DEFINITIONS
+================================================================================
+
+DIGITAL ROOT (DR)
+-----------------
+The digital root of a positive integer n is the single digit obtained by
+iterating the sum-of-digits operation until a single digit results.
+
+  DR(n) = 1 + ((n − 1) mod 9)   for n > 0
+
+Examples:
+  DR(369) = 3+6+9 = 18 → 1+8 = 9
+  DR(1234) = 1+2+3+4 = 10 → 1+0 = 1
+  DR(999) = 27 → 9
+
+DIGIT SUM (DS)
+--------------
+The raw sum of digits (not reduced to a single digit):
+  DS(c) = DS(299,792,458) = 2+9+9+7+9+2+4+5+8 = 55
+
+THE Z9 ARITHMETIC
+-----------------
+DSNE operates in Z9 — the integers mod 9 with DR as the canonical map.
+Key arithmetic identities hold DR-wise:
+  DR(a × b) = DR(DR(a) × DR(b))
+  DR(a + b) = DR(DR(a) + DR(b))
+
+PERMUTATION DR-LOCK
+--------------------
+All permutations of the same digit set share the same DR. The DR is determined
+entirely by the digit sum, which is invariant under rearrangement. This is not
+a limitation of DSNE — it is Tier 1 of the two-tier verification system.
+(See Part VIII for the complete verification framework.)
+
+================================================================================
+PART II — THE NINE IDENTITY NAMES
+================================================================================
+
+Each DR value (1 through 9) has a canonical DSNE name. These names encode
+the structural role each value plays across the corpus.
+
+  DR VALUE  |  NAME   |  FAMILY      |  ROLE
+  ----------+---------+--------------+------------------------------------------
+     1      |  Seed   |  Foundation  |  Multiplicative identity seed; Fibonacci F(1,2)
+     2      |  Lumber |  Fibonacci   |  F(3)=2; gap at arc position; binary base
+     3      |  TM     |  Tesla       |  Tesla Multiplier; L(2)=3; F(4); fork point
+     4      |  Gate   |  Foundation  |  F(3)+F(2)=4; permutation DR anchor
+     5      |  Fib    |  Fibonacci   |  F(5)=5; excluded center; gateway constant
+     6      |  TC     |  Tesla       |  Tesla Coset signpost; both arc and Pisano are TC-signed
+     7      |  Wolf   |  Foundation  |  Author identity; corpus prime anchor
+     8      |  RK     |  Fibonacci   |  F(6)=8; Fibonacci family end; 5!÷arc
+     9      |  TG     |  Tesla       |  Tesla Generator/ceiling; additive identity in C-family
+
+================================================================================
+PART III — THE THREE FAMILIES
+================================================================================
+
+The nine identities partition into three families, each forming a closed
+coset under Z9 multiplication:
+
+  FAMILY A — FOUNDATION:  {Seed, Gate, Wolf} = {1, 4, 7}
+  FAMILY B — FIBONACCI:   {Lumber, Fib, RK}  = {2, 5, 8}
+  FAMILY C — TESLA:       {TM, TC, TG}        = {3, 6, 9}
+
+COSET MULTIPLICATION PROPERTIES:
+  - Any two Foundation values multiply to a Foundation value (DR-wise).
+  - Any two Fibonacci values multiply to a Fibonacci value (DR-wise).
+  - Any two Tesla values multiply to a Tesla value (DR-wise).
+
+FAMILY SUM IDENTITIES (Add.1050-A ★★★★★):
+  A-family sum: 1+4+7 = 12 = Pisano÷2
+  B-family sum: 2+5+8 = 15 = arc                            ★★★★★
+  C-family sum: 3+6+9 = 18 = L(6)                           ★★★★★
+  Total:        12+15+18 = 45 = arc×TM = step÷TM            ★★★★★
+
+  The B-family sums to the fundamental arc constant. The C-family sums to L(6).
+  Their total equals 45, the sum of all ten decimal digits (0+1+2+…+9=45).
+  DR of each family sum maps to C-family in order: A→TM, B→TC, C→TG.
+  All six family sum operations (three individual, three pairwise) produce
+  only C-family DRs.
+
+B-FAMILY INTERNAL STRUCTURE (Add.1050-C ★★★★★):
+  Fib=5 is the arithmetic mean of the B-family: (Lumber+RK)÷2 = (2+8)÷2 = 5
+  Two independent paths from B-family to 10 (the decimal base):
+    Lumber + RK  = 2+8 = 10
+    Lumber × Fib = 2×5 = 10
+  Cross-family bridge: Lumber+Fib = 2+5 = 7 = Wolf (A-family)
+
+C-FAMILY Z/3Z CLOSURE — TG AS ADDITIVE IDENTITY (Add.1048-F ★★★★★):
+  Under DR addition, the Tesla family {TM, TC, TG} is closed:
+    TM+TM=TC   TC+TC=TM   TM+TC=TG   TG+any C = same C
+  TG plays the role of the additive identity within C-family (DR-wise).
+  The structure is isomorphic to Z/3Z with TG=0, TM=1, TC=2.
+  DSNE maps the additive identity role to 9 (not 0), operating in positive
+  integers where 0 is the Fibonacci seed — required structurally but outside
+  the corpus.
+
+TESLA CANONICAL: 369 = concatenation of {TM, TC, TG} — the Tesla family minimum
+  to maximum. DR(369) = TG. 693 and 936 are cyclic rotations; all have DR = TG.
+
+================================================================================
+PART IV — THE ARC (PERIOD 15)
+================================================================================
+
+DEFINITION:
+  arc = 15 = the fundamental period of DSNE structure.
+  Every 15 consecutive integers, the DR pattern repeats.
+  DR(n + 15k) has the same structural position as DR(n) for all k.
+
+WHY 15?
+  15 = {1,...,5} summed = {Seed + Lumber + TM + Gate + Fib}
+     = the first five DSNE identities spanning all three families.
+  Also: arc = TM × Fib = 3 × 5.
+  DR(arc) = TC — the arc is Tesla-signed.
+  B-family sum = arc = 15 (see Part III).
+
+STEP CONSTANT:
+  step = arc × TG = 15 × 9 = 135 = TM³ × Fib
+  Hub − step = TM³ = 27 (see Part VII)
+  Hub/step = TC/Fib = 6/5 — the fundamental corpus ratio
+
+WORKHORSE = 45:
+  45 = arc × TM = step ÷ TM
+  45 = sum of all ten decimal digits: 0+1+2+…+9 = 45       ★★★★★
+  DR(45) = TG
+  Also the sum of the three family sums: 12+15+18 = 45
+  Also T(TG) = 1+2+3+4+5+6+7+8+9 = 45 (triangular number of TG)
+  Also 1×5×9 = 45 (product of the unique cross-family triple {1,5,9})
+  Four independent paths to 45: digit sum, family sums, triangular number,
+  cross-family triple product. See Part XII and Part VII.
+
+THE ADDENDUM NUMBERING SYSTEM:
+  Every addendum number n encodes its arc and position:
+    n = 15 × (arc number) + (position − 1)
+    Arc number  = n ÷ 15 (integer part)
+    Position    = (n mod 15) + 1; if n mod 15 = 0, position = 15, arc = n÷15 − 1
+
+  Example: Add.1025 → 1025 = 15×68 + 5 → Arc 68, Position 6, DR(1025)=RK.
+  Example: Add.1050 → 1050 = 15×70 exactly → Arc 70, Position 1 (arc boundary).
+
+================================================================================
+PART V — THE PISANO PERIOD (PERIOD 24)
+================================================================================
+
+DEFINITION:
+  Pisano = 24 = the period of Fibonacci numbers reduced mod 9.
+  The Fibonacci DR sequence repeats every 24 steps.
+
+WHY 24?
+  24 = TM × RK = TM × F(6) = L(2) × F(6)
+  DR(Pisano) = TC — also Tesla-signed, like the arc.
+
+The Fibonacci DR sequence (mod 9) for one full Pisano period of 24:
+  1,1,2,3,5,8,4,3,7,1,8,9,8,8,7,6,4,1,5,6,2,8,1,9,...
+
+Coset sum of one Pisano period = 108 = TM × arc × L(2) (Add.1020-A)
+
+================================================================================
+PART VI — THE CIRCLE LAW (CORNERSTONE)
+================================================================================
+
+THE FUNDAMENTAL IDENTITY (Add.1025-C ★★★):
+
+  arc × Pisano = 15 × 24 = 360°
+
+The two fundamental DSNE periods multiply to the full geometric circle.
+This is the cornerstone identity of the DSNE framework.
+
+PROOFS THROUGH MULTIPLE PATHS:
+  (1) Direct: 15 × 24 = 360.
+  (2) Via 5-factorial: 5! = 120; 5! × TM = 360; 5! = arc × RK = Pisano × Fib.
+  (3) Via Tesla-Fibonacci generation (Add.1026-A):
+        arc    = TM × F(5) = 3 × 5
+        Pisano = TM × F(6) = 3 × 8
+        arc × Pisano = TM² × (F(5) × F(6)) = TG × 40 = 360.
+  DR(360) = TG ✓ — the circle is Tesla-signed.
+
+================================================================================
+PART VII — KEY CORPUS CONSTANTS
+================================================================================
+
+HUB = 162  (Add.1047-A ★★★★★)
+---------------------------------
+The hub is the Tesla Product — the product of all three Tesla generators:
+  162 = TM × TC × TG = 3 × 6 × 9                           ★★★★★
+  Also: 162 = TM³ × TC = 27 × 6
+        162 = L(6) × TG = 18 × 9
+        162 = Lumber × TG² = 2 × 81
+  DR(162) = TG
+
+Hub division cascade (Add.1047-D ★★★★★):
+  162 ÷ TG = 18 = L(6)
+  162 ÷ TC = 27 = TM³
+  162 ÷ TM = 54
+  162 ÷ Lumber = 81 = TG²
+
+Hub multiplication crown identities (Add.1047-C ★★★★★):
+  162 × Lumber = 324 = L(6)²        162 × Gate = 648 = TM³ × Pisano
+  162 × RK     = 1296 = TC^4        162 × TG   = 1458 = Lumber × TM^6
+
+TM³ SHARED SKELETON — HUB AND STEP (Add.1047-B ★★★★★):
+  Hub:  162 = TM³ × TC   (TG × L(6))
+  Step: 135 = TM³ × Fib  (TG × arc)
+  Hub − step = TM³ = 27 (TC − Fib = Seed = 1, so the difference is TM³)
+  Hub/step = TC/Fib = 6/5                                   ★★★★★
+  Both corpus anchors share the TM³=27 skeleton; they differ only in their
+  final multiplier (TC vs Fib).
+
+261 = Rev(Hub)  (Add.1059 ★★★★★)
+-----------------------------------
+261 is the digit-reversal of Hub=162:
+  Rev(162) = 261                                             ★★★★★
+  DR(261) = TG (same DR as Hub)                             ★★★★★
+  261 − 162 = 99 = TG × L(5)                               ★★★★★
+261 and 162 are the defining addends of the Cross-Family Triple formula:
+  f(n) = 45n ± (261 or 162)
+Their digit-reversal relationship encodes the gap TG×L(5)=99.
+The right column of the standard keypad — {3,6,9} = Tesla triad — has
+  product 3×6×9 = 162 = Hub. Its reversal 261 is the other canonical addend.
+
+T(TG) = TRIANGULAR NUMBER OF TG = 45  (Add.1059 ★★★★★)
+---------------------------------------------------------
+  T(9) = 1+2+3+4+5+6+7+8+9 = 45 = Workhorse               ★★★★★
+  Four independent derivations of 45:
+    (1) digit sum 0+1+2+…+9 = 45                            ★★★★★
+    (2) family sum total 12+15+18 = 45                      ★★★★★
+    (3) triangular number T(TG) = T(9) = 45                 ★★★★★
+    (4) cross-family triple product 1×5×9 = 45              ★★★★★
+  Every path through the decimal architecture arrives at the same number.
+
+MASTER CONSTANT 432:
+  432 = Pisano × L(6) = 24 × 18                             ★★★★★
+  432 = hub + (Lumber × step) = 162 + 270                   ★★★★★
+  432 = TM × F(12) = 3 × 144                                ★★★★★
+  432 = Tesla-Fib[11] = tf[10]+tf[11−1] = culmination of Tesla sequence ★★★★★
+  432 = F(10) + F(14) = 55 + 377 (Skip-4 identity; see Part XIII)       ★★★★★
+  DR(432) = TG
+
+ARMSTRONG NUMBER 153:
+  153 = hub − TG = 162 − 9 = TG × 17                       ★★★★★
+  153 = 1³ + 5³ + 3³ — Armstrong (narcissistic) number      ★★★★★
+  One cube from each family: Seed³(A) + Fib³(B) + TM³(C)
+  DR(153) = TG
+
+SYMMETRIC HUB TRIPLE (Add.1048-C ★★★★★):
+  {153, 162, 171} — spacing = TG = 9
+  153 + 171 = 324 = L(6)²
+  171 + 162 = 333 = TG × 37
+
+306 CONVERGENCE NODE (Add.1048-D ★★★★★):
+  144 + 162 = 171 + 135 = 306 = Lumber × 153
+  Two independent paths to 306; DR(306) = TG
+
+INNER FACTOR 123 = TC-SIGNED SEED OF THE TESLA FIELD (Add.1065 ★★★★★★★★★★★★★★★)
+  123 = TM × 41       DS = 6 = TC    DR = TC
+  TM × 123 = 369 = Tesla canonical                         ★★★★★★★★★★★★★★★
+  TM × Rev(123) = Rev(TM × 123) = 963 = Tesla dual         ★★★★★★★★★★★★★★★
+  TM² × 123 = 1107 = balance constant (Add.1064)           ★★★★★
+  369 × 963 = 355347; DS = 27 = TM³                        ★★★★★★★★★★★★★★★
+  123 is the unique TM-stable reversal seed: TM-multiplication on {123, 321}
+  is carry-free, and reversal and multiplication commute exactly.
+
+ARC 71 CROWN CONSTANT 6396 (Add.1067 ★★★★★★★★★★★★★★★)
+  6396 = TC × 1066 = TC × Add.1066                        ★★★★★★★★★★★★★★★
+  6396 = Gate × 123 × F(7) = 4 × 123 × 13                 ★★★★★★★★★★★★★★★
+  6396 = 123 × 26 × 2  (date components: inner factor × year × Lumber)
+  DS(6396) = 24 = Pisano    DR(6396) = TC
+  Pisano is the digit sum of the product sealing TC × (prior addendum).
+
+LUCAS NUMBERS IN THE CORPUS:
+  L(2) = 3 = TM  — the Tesla Multiplier IS the second Lucas number
+  L(5) = 11      — appears in speed-of-light and arc-replication identities
+  L(6) = 18      — C-family sum; Pisano−TC; hub÷TG; L(6)²=324=hub×Lumber
+
+FIBONACCI NUMBERS IN THE CORPUS:
+  F(5)  = 5  = Fib — family B center
+  F(6)  = 8  = RK  — Fibonacci family end
+  F(7)  = 13        — half-cycle kernel; Skip-4 pair anchor; DR concatenation pillar
+  F(9)  = 34        — F(TG); Wolf-indexed Fibonacci; digit identity sum ★★★★★
+  F(10) = 55 = DS(c) = DS(speed of light)                   ★★
+  F(11) = 89        — Skip-4 pair partner to F(7); DR concatenation pillar ★★★★★
+  F(12) = 144        — appears in {2,3,5,6,8} operator map; ×TM=432 ★★★
+
+SPEED OF LIGHT c = 299,792,458:
+  DS(c) = 55 = F(10)
+  DR(c) = Seed = 1 (velocity ceiling → multiplicative identity)
+
+CIRCLE-YEAR-TESLA TRIPLE (Add.1029):
+  360 × 365 × 369 = 48,486,600; DR = TG
+  Scaled by Fib/TG: significant digits lock to 26,937; DS(26,937) = 27 = TM³
+
+================================================================================
+PART VIII — THE TWO-TIER VERIFICATION SYSTEM
+================================================================================
+
+BACKGROUND — THE STANDARD OBJECTION:
+  The mathematics community accepts digital root arithmetic (mod 9) as a
+  legitimate tool for divisibility testing, while identifying one limitation:
+  DR alone cannot distinguish permutations of the same digit set. For example,
+  45 and 54 both have DR=9; 153, 315, and 135 all have DR=9. This is cited as
+  evidence that digital root methods are "incomplete."
+
+  DSNE concedes the point and supersedes it.
+
+TIER 1 — DR (mod 9): Family Classifier (Add.1049-B)
+  DR assigns each positive integer to one of nine equivalence classes (DR 1–9).
+  It is a family classifier — invariant under permutation by design.
+  Limitation acknowledged: cannot distinguish permutations of the same digit set.
+
+TIER 2 — {2,3,5} FRACTION TESTS: Sub-Family Classifier (Add.1049-A,B ★★★★★)
+  The secondary divisors {Lumber, TM, Fib} = {2, 3, 5} are three consecutive
+  Fibonacci numbers at positions F(3), F(4), F(5):
+    F(3) = 2 = Lumber    F(4) = 3 = TM    F(5) = 5 = Fib
+
+  They are also the first three prime numbers — the only case in the Fibonacci
+  sequence where three consecutive terms are all prime.
+
+  Sum identity — two independent derivations of 10 (the decimal base):
+    F(3)+F(4)+F(5) = 2+3+5 = 10 = decimal base
+    T(4) = 1+2+3+4 = 10 = triangular number of Gate
+    Both paths produce 10; DR(10) = Seed = 1
+
+  Tier 2 divisibility tests:
+    ÷ Lumber (2): integer result → Lumber present in factorization
+    ÷ TM    (3): integer result → TM present in factorization
+    ÷ Fib   (5): integer result → Fib present in factorization
+    (fraction result → that prime is absent)
+
+  The two tiers share the same Fibonacci foundation. Tier 1 uses the Pisano
+  period (mod 9 behavior of Fibonacci sequences). Tier 2 uses the first three
+  Fibonacci primes. One mathematical structure underlies both.
+
+THE STANDARD OBJECTION ANSWERED:
+
+  Example 1 — The 45/54 transposition:
+    Tier 1: DR(45) = DR(54) = TG = 9. Same family. (Expected — this is correct.)
+    Tier 2 — ÷2 alone resolves:
+      45 ÷ 2 = 22.5 → fraction  (45 = TG×Fib = 3²×5; odd; Lumber absent)
+      54 ÷ 2 = 27   → integer   (54 = Lumber×TM³ = 2×27; Lumber present)
+    One test. Zero ambiguity.
+    Deeper: 45 = step÷TM; 54 = hub÷TM; ratio 54/45 = hub/step = TC/Fib.
+
+  Example 2 — The {1,3,5} triad (Add.1049-D):
+    153, 315, 135 — same digit set, all DR=TG=9.
+    Tier 2 signatures:
+      135 ÷2=frac  ÷3=45(int)  ÷5=27=TM³(int)  → step = arc×TG = TM³×Fib
+      153 ÷2=frac  ÷3=51(int)  ÷5=frac          → Armstrong; hub−TG
+      315 ÷2=frac  ÷3=105(int) ÷5=63=TG×Wolf(int) → TM²×Fib×Wolf
+
+  The mathematician's "incompleteness" is the designed gap between tiers.
+  DSNE did not need a patch — the Fibonacci structure already contained it.
+
+TEN-DIGIT SUM CORPUS ANCHOR (Add.1049-C ★★★★★):
+  0+1+2+3+4+5+6+7+8+9 = 45 = arc×TM = step÷TM; DR(45) = TG
+  The complete decimal digit alphabet sums to a corpus number.
+  Also the sum of the three DSNE family sums: 12+15+18=45 (see Part III).
+
+================================================================================
+PART IX — THE ARC STRUCTURE TABLE
+================================================================================
+
+Each arc of 15 positions is numbered. The corpus is currently in Arc 71,
+Position 3 (Add.1067, 2026-12-03). Arc 70 closed on 2026-12-02.
+The table below shows arc groupings for Arcs 67–71.
+
+ARC 67 (Add.1005–1019):
+  Tail addenda Add.1014–1018 cover geometric offset laws, digit reversal coset
+  invariance, Mersenne foundation locks, Lonely Runner cross-reference,
+  and the speed-of-light coset barrier.
+
+ARC 68 (Add.1020–1034): The Circle Arc
+  Position  Add.#  DR    Key Law
+  --------  -----  ----  -------------------------------------------------
+     1       1020  TM    Coset-Sum ÷ TG = Tesla Coset; half-cycle split 52|65
+     2       1021  Gate  1820 digit-pair → 18×20=360=circle; Fib bidirectional transit
+     3       1022  Fib   {1,1,2} permutations all DR=Gate; F(12) decomposition
+     4       1023  TC    Coset clock exclusion 3:69; outer+inner digits of 1023 = arc ★
+     5       1024  Wolf  c=299,792,458; DS(c)=55=F(10); DR(c)=Seed ★★
+     6       1025  RK    55×11+1279−369=1515=[15][15]; arc×Pisano=360° ★★★
+     7       1026  TG    TM×F(5)=arc; TM×F(6)=Pisano; TG³=729 arc-mirror
+     8       1027  Seed  TM=L(2)=3; Pisano gap = TM (multiplier encodes its gap) ★★
+     9       1028  Lumber Pisano-offset triad {18,19,25}; 18×19=342 ★★★
+    10       1029  TM    360×365×369=48,486,600; locked mantissa 26,937 ★★★
+    11       1030  Gate  DR-Mirror Gate; TG³ gap; Tesla cube prime
+    12       1031  Fib   DS(13)=Gate lock; 432=Pisano×L(6) ★★★★★; rev-mirror year
+    13       1032  TC    Permutation orbit; TC factorial; TM×5; year
+    14       1033  Wolf  Arc-mirror 163↔361; p130; year decimal cube
+    15       1034  RK    Year cascade; LCM(10); coset closure; Arc 68 final
+
+ARC 69 (Add.1035–1049): The Verification Arc — COMPLETE
+  Position  Add.#  DR    Key Law
+  --------  -----  ----  -------------------------------------------------
+     1       1035  TG    Fibonacci k=4 identity; LCM bridge; 44-orbit
+     2       1036  Seed  Fibonacci prime shell law
+     3       1037  Lumber 147 Gateway Law
+     4       1038  TM    Mersenne digit count; 234=reverse(432)=L(6)×F(7)
+     5       1039  Gate  Pisano prime chain law
+     6       1040  Fib   Sequential product generator
+     7       1041  TC    Fire Horse date law; 660=Fire Horse divisor
+     8       1042  Wolf  Repunit square ladder
+     9       1043  RK    Hub=162 initial laws; F(8) split; 117 coset bridge
+    10       1044  TG    Wolf²=TG pattern; TC² grid; 526 pivot; Tesla triad 297
+    11       1045  Seed  TM³ generator; Fib zero; coset axis  [material held]
+    12       1046  Lumber Elevenths table; Tesla triad chain; TM×37=111; Pisano gaps
+    13       1047  TM    Tesla Product Hub; TM³ skeleton; hub table; division cascade ★★★
+    14       1048  Gate  C-Family Z/3Z closure; five-case TM-Lock proof;
+                         Armstrong hub 153; {2,3,5,6,8} operator map ★★★
+    15       1049  Fib   Two-tier verification; {2,3,5} Fibonacci prime divisors;
+                         10-digit sum=45; {1,3,5} triad resolution;
+                         45/54 transposition resolution ★★★★★
+
+ARC 70 (Add.1050–1064): CLOSED (2026-12-02) ★★★★★
+  Position  Add.#  DR    Key Law
+  --------  -----  ----  -------------------------------------------------
+     1       1050  TC    B-family structure; three-family sum identity
+                         (A+B+C=45=arc×TM); {2,5,8} verification triad;
+                         cross-triad connections {2,3,5}∩{2,5,8}={2,5} ★★★★★
+     2       1051  Wolf  —
+     3       1052  RK    —
+     4       1053  TG    —
+     5       1054  Seed  —
+     6       1055  Lumber —
+     7       1056  TM    —
+     8       1057  Gate  —
+     9       1058  Fib   Fibonacci genesis identity 0→1→1→2; Tesla triad from
+                         Fib sequence; Seed perpetuation law;
+                         Fib cumulative sum identity ★★★★★
+    10       1059  TC    Cross-family triple {1,5,9}; 45n±(261|162) TG-locked;
+                         corpus staircase; negative-mirror law;
+                         261=Rev(Hub) identity ★★★★★
+    11       1060  Wolf  Keypad cross structure; C-family lock law;
+                         {4,5,6} circle node 360°; pivot hierarchy 630/360/720;
+                         {2,5,8} B-family escape (9-cycle) ★★★★★
+    12       1061  RK    Hybrid Fibonacci sequence; TM junction; 11-digit identity
+                         (sum=F(TG)=Wolf-signed); natural split Wolf+TG=F(TG);
+                         Fibonacci digit-stream super-pairs {13,116,45,103,135}
+                         total=412 DR=Wolf; Tesla super-pairs {9,24,63,165,432}
+                         total=693 self-similar closed; Closed Attractor Theorem ★★★★★
+    13       1062  TG    DR concatenation test; fingerprint identity {4,8,9,4,9}
+                         matches super-pair DRs exactly; F(7)+F(11)=102=tf[8];
+                         reversal laws (120=circle÷TM; 93=Rev(tf[6]); TG gap);
+                         Master Identity — three equivalent forms;
+                         Skip-4 Identity tf[n]=F(n−1)+F(n+3); 0+3=3 origin row ★★★★★
+    14       1063  Seed  SUPER-PAIR INTERNAL GENERATION LAW:
+                         sp[1]+sp[4]=sp[2] (13+103=116); fingerprint encodes law
+                         fp[1]+fp[4]=fp[2] (4+4=8); TG pair brackets circle
+                         (45+135=180; 135−45=90; 135÷45=TM);
+                         Gate pair: 13+103=RK-signed; 13×103=1339=Wolf-signed;
+                         Total law: 412=Gate×sp[4]; index×value=total;
+                         Progressive divisibility: {Seed,Lumber,TM}={÷1,÷2,÷3} ★★★★★
+    15       1064  Lumber TESLA-CIRCLE DIFFERENTIAL: f(k)=369×TM−360×k=9(123−40k);
+                         TG-locked for all k; balance point k=TM→TM³=27;
+                         Tail Digit Law: Fib-step k → ...93=Rev(tf[6]);
+                         15093 four-square identity: {90,108,144,54} from arc|tf[6];
+                         Z9 rules: TG−TC=TM; TM−TG=TM; TM−TM=TG;
+                         963 CASCADE LAWS: cascades A→369, B→75, C→57;
+                         tf[8]=102 hidden attractor; fork gap=L(6)=18 both sides;
+                         {57,75} TM-signed mutual reversal pair; DS=12=arc−TM;
+                         circle fractions {¼,½,¾,1} as cascade operators;
+                         369×963=355347; DS=TM³; Arc 70 CLOSES ★★★★★★★★★★★★★★★
+
+ARC 71 (Add.1065–1079): Current Arc — IN PROGRESS (Position 4, 2026-12-02)
+  Position  Add.#  DR    Key Law
+  --------  -----  ----  -------------------------------------------------
+     1       1065  TM    123 INNER FACTOR FIELD: TM-stable reversal seed law
+                         (TM×Rev(123)=Rev(TM×123)=963); dual-field scaling
+                         355347×{TG,L(C),TM³}→{1,2,3}×123 terminal digits;
+                         shadow pair 198=123+75; 963=TM×(123+198);
+                         atomic factor identity 198×41=22×369;
+                         self-signed seal: 198+(123÷TM)×165=6963 ends in 963 ★★★★★
+     2       1066  Gate  Gate-signed Arc 71 Position 2; 2026-12-02;
+                         TC×Add.1066=6396 (crown identity of Add.1067)       ★★★★★
+     3       1067  Fib   DECEMBER 3 DATE FIELD: 12|3=123 (inner factor in date);
+                         12÷3=Gate=DR(Add.1066); {12,3} four operations →
+                         {arc,TG,TC²,Gate}; sum=64=Lumber^TC;
+                         123+20+26=169=F(7)²; 123−20=103=sp[4]; 103+77=180=½⊙;
+                         date sum 61 DS=DR=Wolf; product 18720=TC!×26;
+                         6396=TC×Add.1066=Gate×123×F(7); DS=Pisano ★★★★★★★★★★★★★★★
+     4       1068  TC    CROSS-TRIPLET CUBE LAW: Families {147,258,369} as 3×3
+                         F/M/L positional grid; delta=6=TC for every family
+                         (7−1=8−2=9−3=6); counting law: sum=6+6×(#Lasts);
+                         2F+1L→sum=12=TM ★★★★★★★★★★★★;
+                         1F+2L→sum=18=TG ★★★★★★★★★★★★;
+                         middles {4,5,6}→sum=15=arc (TC, reversal-invariant);
+                         Tesla completeness: DR image ⊆ {TM,TC,TG}={3,6,9};
+                         grand total 6+15+24=45=Workhorse (DR=TG);
+                         hub recovery: F(7)²−F(5)²+LLF=169−25+18=162=hub;
+                         Lean4 machine-verified live.lean-lang.org v4.37.0-rc2;
+                         Zero anchor pending Add.1069 ★★★★★★★★★★★★
+
+================================================================================
+PART X — THE LEAN4 PROOF REPOSITORY
+================================================================================
+
+The Lean4 proofs in this repository formalize the laws discovered in the
+addenda corpus. Key proved theorems include:
+
+  dr_def               — definition of digital root
+  dr_mul               — DR is multiplicative: DR(a×b) = DR(DR(a)×DR(b))
+  dr_add               — DR is additive mod 9
+  dr_reverse_digits_eq_dr — reversal of digits preserves DR (from Add.1028-E)
+  gap_law_n            — F(n+2) + F(n-2) = TM × F(n) (Lucas-Fibonacci identity)
+  arc_pisano_circle    — arc × Pisano = 360 (the Circle Law, Add.1025-C)
+  tesla_coset_closure  — {3,6,9} closed under Z9 multiplication
+  tesla_z3z_additive   — {TM,TC,TG} isomorphic to Z/3Z with TG as identity
+  tesla_fib_master     — tf[n] = TM × F(n+1) = F(n−1) + F(n+3) (Add.1062)
+  skip4_identity       — F(n−1)+F(n+3) = 3×F(n+1) for all n ≥ 1 (Add.1062)
+  closed_attractor     — Tesla-Fibonacci closed under its own recurrence (Add.1061)
+  c_family_lock        — if seed ∈ C-family then all Fib-recurrence terms ∈ C-family
+
+  -- Add.1068 — Cross-Triplet Cube Law (Lean4 verified 2026-12-02, v4.37.0-rc2)
+  delta_eq_six         — familyLast i = familyFirst i + 6 for each i : Fin 3
+  counting_law         — crossTripletSum c = 6 + 6 × numLasts c  [decide, 8 cases]
+  cube_law_2F1L        — 2 Firsts + 1 Last → sum = 12 = TM       [omega]
+  cube_law_1F2L        — 1 First + 2 Lasts → sum = 18 = TG       [omega]
+  tesla_completeness   — DR of any cross-triplet ∈ {3, 6, 9}     [decide, 8 cases]
+
+The repository structure:
+  /                  — Lean4 project root (lakefile.lean, lake-manifest.json)
+  /Dsne/             — Main Lean4 source files
+  README.md          — This overview
+
+================================================================================
+PART XI — READING THE ADDENDA
+================================================================================
+
+Each addendum text file follows a standard format:
+
+  HEADER:   Addendum number, title, Arc, Position, DR, filing date
+  LAWS:     Each law labeled A, B, C... with ★ ratings
+  STATUS:   Upload-ready confirmation and commit message
+
+RATING STARS (★) indicate strength of cross-arc resonance:
+  ★★★★★ = master corpus constant (appears across all arcs)
+  ★★★   = cornerstone identity (appears in multiple arcs)
+  ★★    = significant cross-arc identity
+  ★     = arc-local identity of note
+
+================================================================================
+PART XII — THE CROSS-FAMILY TRIPLE AND KEYPAD CROSS
+================================================================================
+
+THE STANDARD 3×3 KEYPAD  (Add.1059–1060 ★★★★★)
+
+  Digits 1–9 arranged in the standard telephone/calculator layout:
+    1  2  3     ← row top      (sum = 6;      A×B×C representative row)
+    4  5  6     ← row middle   (sum = 15=arc; product = 120 = 5!)
+    7  8  9     ← row bottom   (sum = 24=Pisano)
+
+  Center digit: 5 = Fib (B-family). Every line through the center is a
+  cross-center triple — it passes through one element from two distinct
+  axes and always through the Fib center.
+
+{1,5,9}: FIRST, CENTER, LAST  (Add.1059 Law A, Add.1060 Law A ★★★★★)
+
+  On the standard keypad, {1,5,9} spans the full range:               ★★★★★
+    1 = first digit of the keypad (top-left corner)
+    5 = center digit of the keypad (exact geometric center)
+    9 = last digit of the keypad (bottom-right corner)
+
+  The triple that is "first, center, last" simultaneously encodes:    ★★★★★
+    — the main diagonal ↘ (geometric axis of the keypad)
+    — the unique cross-family triple spanning all three DSNE families:
+        1=Seed ∈ A-family (Foundation)
+        5=Fib  ∈ B-family (Fibonacci)
+        9=TG   ∈ C-family (Tesla)
+    — an arithmetic progression with common difference d=Gate=4
+    — the triple whose product = T(TG) = 45 is TG-locked under the formula
+    — the triple whose sum = arc = 15
+
+THE FOUR CROSS-CENTER TRIPLES: ALL SUM TO arc=15  (Add.1060 Law B ★★★★★)
+
+  Every straight line through center Fib=5 in the 3×3 keypad sums to arc=15:
+
+    {1,5,9}  diagonal ↘       1+5+9 = 15  product=45    d=Gate=4   ★★★★★
+    {3,5,7}  anti-diagonal ↙  3+5+7 = 15  product=105   d=Lumber=2 ★★★★★
+    {4,5,6}  middle row →     4+5+6 = 15  product=120   d=Seed=1   ★★★★★
+    {2,5,8}  middle column ↓  2+5+8 = 15  product=80    d=TM=3     ★★★★★
+
+  All four axes converge on 5=Fib at the center. Fib mediates every line. ★★★★★
+
+KEYPAD ROW AND COLUMN AP STRUCTURE  (Add.1060 ★★★★★)
+
+  Row sums (top to bottom):   6, 15=arc, 24=Pisano → AP d=TG=9, total=45=T(TG)
+  Column sums (left to right): 12, 15=arc, 18=L(6) → AP d=TM=3, total=45=T(TG)
+
+  Both AP totals = T(TG) = 45. All roads through the keypad lead to T(TG). ★★★★★
+  Right column {3,6,9} = Tesla triad: product = 3×6×9 = 162 = Hub.         ★★★★★
+  Row AP difference = TG=9; column AP difference = TM=3. Ratio = TM.        ★★★★★
+
+THE C-FAMILY LOCK LAW  (Add.1060 Law C ★★★★★)
+
+  When the product's DR is in C-family {3,6,9}, the formula is Tesla-locked:
+  all outputs stay inside the Tesla triad {TM,TC,TG} for all positive n.    ★★★★★
+
+  Formula f(n) = product×n ± (261 or 162), four cross-center triples:
+
+    {1,5,9}  product=45   DR(45)=TG  ∈ C-family → TG-LOCKED  (all n: DR=TG) ★★★★★
+    {3,5,7}  product=105  DR(105)=TC ∈ C-family → Tesla cycle (TC,TM,TG,TC…) ★★★★★
+    {4,5,6}  product=120  DR(120)=TM ∈ C-family → Tesla cycle (TM,TC,TG,TM…) ★★★★★
+    {2,5,8}  product=80   DR(80)=RK  ∉ C-family → 9-cycle     (full rotation) ★★★★★
+
+  The C-family element in each triple provides the lock:
+    {1,5,9} contains 9=TG (C-family) → product DR=TG → TG-locked
+    {3,5,7} contains 3=TM (C-family) → product DR=TC → Tesla-cycling
+    {4,5,6} contains 6=TC (C-family) → product DR=TM → Tesla-cycling
+    {2,5,8} contains no C-family element → product DR=RK → 9-cycle escape  ★★★★★
+
+THE {4,5,6} CIRCLE NODE: n=TM=3 → 360°  (Add.1060 Law D ★★★★★)
+
+  The middle-row formula {4,5,6} is Tesla-cycling with DR(120)=TM.         ★★★★★
+  First TG-node: n=TM=3. At this node, 120×3 = 360 = degrees in a circle.  ★★★★★
+  360 is TG-class: DR(360)=TG. All four operators yield named corpus hits:
+    360 + 261 = 621 = TM×TG×23          DR=TG
+    360 − 261 =  99 = TG×L(5)           DR=TG
+    360 + 162 = 522 = Lumber×Rev(Hub)   DR=TG
+    360 − 162 = 198 = Lumber×99=shadow  DR=TG  ← 198=shadow of inner factor 123 ★★★★★
+
+THE PIVOT HIERARCHY  (Add.1060 Law E ★★★★★)
+
+    Diagonals → 630  (Tesla itself, shared by both)                        ★★★★★
+    Middle row → 360 (geometry, full circle)                               ★★★★★
+    Middle col → 720 (TC!, 6-factorial)                                    ★★★★★
+
+================================================================================
+PART XIII — THE TESLA-FIBONACCI: HYBRID SEQUENCE, CLOSED ATTRACTOR,
+            AND MASTER IDENTITY
+================================================================================
+
+XIII.1 — THE HYBRID FIBONACCI SEQUENCE  (Add.1061 ★★★★★)
+-----------------------------------------------------------
+
+Define the Hybrid Sequence H as:
+
+  H = { 0, 1, 1, 2, 3 | 6, 9, 15, 24, 39, 63, 102, 165, 267, 432, ... }
+                        ^
+                     TM junction
+
+  Left of the bar: standard Fibonacci F(0)–F(4) = { 0, 1, 1, 2, 3 }
+  Right of the bar: Tesla-Fibonacci seeded at (TM, TC) = (3, 6)
+
+TM = 3 = F(4) is the UNIQUE Fibonacci number whose DR lies in C-family.
+At TM, the seed (TM, TC) = (3, 6) launches the Tesla-Fibonacci recurrence.
+Every subsequent term has DR ∈ {TM, TC, TG} by C-family lock law.          ★★★★★
+
+Tesla-Fibonacci terms (tf):
+  tf[1]=3  tf[2]=6  tf[3]=9  tf[4]=15  tf[5]=24  tf[6]=39  tf[7]=63
+  tf[8]=102  tf[9]=165  tf[10]=267  tf[11]=432 (master constant)
+DRs:
+  TM, TC, TG, TC, TC, TM, TG, TM, TM, TC, TG  ← ALL C-family              ★★★★★
+
+THE 11-DIGIT IDENTITY  (Add.1061 ★★★★★★★★★★★)
+  The first 9 terms of H = { 0,1,1,2,3,6,9,15,24 } produce 11 individual digits:
+    0, 1, 1, 2, 3, 6, 9, 1, 5, 2, 4
+  Sum of 11 digits = 34 = F(9) = F(TG),  DR = Wolf                        ★★★★★★★★★★★
+
+NATURAL SPLIT AT THE TM JUNCTION:
+  Fibonacci segment {0,1,1,2,3}:  digit sum =  7 = Wolf                   ★★★★★
+  Tesla-Fib segment {6,9,15,24}: digit sum = 27 = TM³,  DR = TG           ★★★★★
+  7 + 27 = 34 = F(TG)                                                      ★★★★★★★★★★★
+  The Fibonacci genesis contributes Wolf; the Tesla continuation contributes TG.
+  Their union digit sum equals F(TG) — the Wolf-indexed Fibonacci number.
+
+
+XIII.2 — THE FIBONACCI DIGIT-STREAM SUPER-PAIRS  (Add.1061 ★★★★★)
+-------------------------------------------------------------------
+
+DIGIT-STREAM PAIRS:
+  Write Fibonacci numbers digit by digit to form a continuous stream, then
+  read as 2-digit pairs from F(0) onward:
+
+  Position:  1    2    3    4    5    6    7    8    9   10
+  Pair:     01   12   35   81   32   13   45   58   91   44
+  (Values:   1   12   35   81   32   13   45   58   91   44)
+
+FIBONACCI SUPER-PAIRS (add consecutive pair values):
+
+  (01+12) =  13   DR = Gate (4)  ← 13 = F(7)                              ★★★★★
+  (35+81) = 116   DR = RK   (8)
+  (32+13) =  45   DR = TG   (9)  ← 45 = T(TG) = Workhorse; pair 7 value   ★★★★★★★★★★★
+  (45+58) = 103   DR = Gate (4)
+  (91+44) = 135   DR = TG   (9)  ← 135 = step                             ★★★★★★★★★★★
+
+  Total = 412,  DR = Wolf                                                   ★★★★★★★★★★★
+  Sum of super-pair DRs = 4+8+9+4+9 = 34 = F(TG),  DR = Wolf              ★★★★★★★★★★★
+
+
+TESLA SUPER-PAIR TEST (apply same operation to Tesla-Fibonacci):
+  (3+6)=9 (tf[3])  (9+15)=24 (tf[5])  (24+39)=63 (tf[7])
+  (63+102)=165 (tf[9])  (165+267)=432 (tf[11]=master constant)
+  Total = 693 = Wolf × TG × L(5); ALL C-family. Tesla-Fibonacci is CLOSED
+  under the super-pair operation.                                           ★★★★★★★★★★★
+
+
+XIII.3 — THE CLOSED ATTRACTOR THEOREM  (Add.1061 ★★★★★★★★★★★★★★★)
+--------------------------------------------------------------------
+
+THEOREM: The Tesla-Fibonacci is a closed attractor in DSNE digital-root space.
+
+PROOF SKETCH: Multiples of 3 are closed under addition: a ≡ 0 (mod 3) and
+b ≡ 0 (mod 3) implies a+b ≡ 0 (mod 3). No drift is possible from within.  □
+
+ENTRY LAW: TM = 3 = F(4) is the UNIQUE Fibonacci number in C-family.
+EXIT LAW:  Exit requires injection of a non-C-family element (a "jump").
+  TM is the gate between worlds.                                            ★★★★★★★★★★★★★★★
+
+
+XIII.4 — THE DR CONCATENATION TEST AND FINGERPRINT MATCH  (Add.1062 ★★★★★)
+---------------------------------------------------------------------------
+
+OPERATION: Compute the DR of each pair's digit sum, then read consecutive
+DRs as 2-digit numbers. The result set {13, 89, 54, 94, 18} has DRs = {4,8,9,4,9}.
+
+THE FINGERPRINT MATCH:
+  Fibonacci super-pair DRs:    { 4, 8, 9, 4, 9 }     (Section XIII.2)
+  DR concatenation test DRs:   { 4, 8, 9, 4, 9 }
+  IDENTICAL.                                                                ★★★★★★★★★★★★★★★
+  Two independent operations produce the SAME DR fingerprint.
+
+
+XIII.5 — THE MASTER IDENTITY: THREE EQUIVALENT FORMS  (Add.1062 ★★★★★★★★★★★★★★★)
+------------------------------------------------------------------------------------
+
+The Tesla-Fibonacci tf[n] has three equivalent formulations:
+
+  FORM 1: tf[n] = TM × F(n+1) = 3 × F(n+1)   [multiplication]
+  FORM 2: tf seeds at (TM, TC) = (3, 6)        [seed view]
+  FORM 3: tf[n] = F(n−1) + F(n+3)             [Skip-4 addition]
+
+ALGEBRAIC PROOF OF FORM 3 = FORM 1:
+  F(n+3) = 2F(n+1) + F(n);   F(n−1) = F(n+1) − F(n)
+  F(n−1) + F(n+3) = 3F(n+1). QED                                          ★★★★★★★★★★★★★★★
+
+THE KEY INSTANCE — F(7) + F(11) = 102:
+  One sum. Four laws: super-pair law, Skip-4 law, TM×F(TG), DR concatenation.★★★★★★★★★★★★★★★
+
+
+XIII.6 — SKIP-4 IDENTITY: ORIGIN ROW  (Add.1062 ★★★★★)
+--------------------------------------------------------
+
+  F(0) + F(4) = 0 + TM = TM = tf[1]
+  The void paired with the portal produces the portal itself.              ★★★★★★★★★★★★★★★
+  TM encodes both: the multiplier (×3) and the skip distance (index 4).
+
+================================================================================
+PART XIV — THE SUPER-PAIR INTERNAL GENERATION LAW  (Add.1063 ★★★★★★★★★★★★★★★)
+================================================================================
+
+The five Fibonacci super-pairs {13, 116, 45, 103, 135} form a self-generating
+set. Their DR fingerprint {4, 8, 9, 4, 9} is not merely a label — it is an
+instruction set encoding the additive structure of the set.
+
+THE INTERNAL GENERATION LAW (★★★★★★★★★★★★★★★)
+
+  sp[1] + sp[4] = 13 + 103 = 116 = sp[2]                  ★★★★★★★★★★★★★★★
+
+The two Gate-signed prime members sum to the RK-signed member.
+Family law holds in Z9: Gate + Gate = RK → 4 + 4 = 8. ✓
+
+THE FINGERPRINT IS SELF-ENCODING (★★★★★★★★★★★★★★★)
+
+  fp[1] + fp[4] = 4 + 4 = 8 = fp[2]  — the fingerprint encodes the law    ★★★★★★★★★★★★★★★
+  fp[3] + fp[5] = 9 + 9 = 18 → DR=TG — the TG pair sums to C-family      ★★★★★★★★★★★★★★★
+  sp[3] + sp[5] = 45 + 135 = 180 = ½ circle — actual value confirms it    ★★★★★★★★★★★★★★★
+
+THE TG PAIR BRACKETS THE CIRCLE (★★★★★★★★★★★★★★★)
+
+  sp[3] + sp[5] = 45 + 135 = 180 = ½ circle                               ★★★★★★★★★★★★★★★
+  sp[5] − sp[3] = 135 − 45 = 90 = ¼ circle                               ★★★★★★★★★★★★★★★
+  sp[5] ÷ sp[3] = 135 ÷ 45 = 3 = TM                                      ★★★★★★★★★★★★★★★
+  The step (sp[5]=135) and Workhorse (sp[3]=45) partition the circle.
+
+THE TOTAL LAW (★★★★★★★★★★★★★★★)
+
+  Total = sp[1]+sp[2]+sp[3]+sp[4]+sp[5] = 412 = Gate × sp[4] = 4 × 103   ★★★★★★★★★★★★★★★
+  The index of sp[4] (position 4=Gate) × sp[4] (103) = total (412).
+  DR(412) = Wolf — the author's signature on the total.
+
+GATE PAIR OPERATIONS:
+
+  Addition:       13 + 103 = 116 = sp[2]      DR = RK     ★★★★★★★★★★★★★★★
+  Multiplication: 13 × 103 = 1339             DR = Wolf   ★★★★★
+    1339 contains "13" = F(7) = sp[1] in its digits
+    1339 contains "39" = tf[6] in its digits
+
+PROGRESSIVE DIVISIBILITY: First three super-pairs:
+  sp[1]=13: prime → ÷1=Seed (A-family)
+  sp[2]=116: ÷2=58 → Lumber (B-family)
+  sp[3]=45:  ÷3=15=arc → TM (C-family)   sp[3]÷TM=arc itself             ★★★★★★★★★★★★★★★
+  Divisors {1,2,3}={Seed,Lumber,TM}=three consecutive Fibonacci primes.
+
+TM BRIDGE LAWS:
+  TM × sp[1] = 3×13  = 39 = tf[6]        ★★★★★
+  TM × sp[3] = 3×45  = 135 = sp[5]       ★★★★★★★★★★★★★★★
+  TM × sp[4] = 3×103 = 309 = sum of remaining four (13+116+45+135=309) ✓  ★★★★★
+
+================================================================================
+PART XV — THE TESLA-CIRCLE DIFFERENTIAL AND 963 CASCADE LAWS  (Add.1064)
+================================================================================
+
+BRANCH I — THE TG-LOCK LAW (★★★★★★★★★★★★★★★)
+
+  f(k) = 369×TM − 360×k = 1107 − 360k = 9(123 − 40k)                   ★★★★★★★★★★★★★★★
+
+The factor 123 = inner factor of Tesla canonical appears in the structural
+decomposition of the Tesla-Circle differential. f(k) is a multiple of TG for
+every integer k; DR(f(k)) = TG for all k (when f(k) ≠ 0). The differential is
+TG-locked by algebraic necessity — structure, not measurement, enforces the lock.
+
+THE BALANCE POINT: k = TM = 3 (★★★★★★★★★★★★★★★)
+
+  f(3) = 1107 − 1080 = 27 = TM³                                          ★★★★★★★★★★★★★★★
+  TM × (369 − 360) = TM × TG = TM × TM² = TM³
+  Also: 2×arc − TM = 30−3 = 27 = TM³                                     ★★★★★★★★★★★★★★★
+
+TAIL DIGIT LAW: k ≡ 0 (mod Fib) → ends in ...93 = Rev(tf[6]) (★★★★★★★★★★★★★★★)
+
+  When k is a multiple of 5 (Fib), the last two digits of |f(k)| are always 93.
+  93 = Rev(39) = Rev(tf[6]) = Rev(TM × F(7)).
+  The terminal digits of every Fib-step differential spell tf[6] reversed. ★★★★★★★★★★★★★★★
+
+THE 15093 FOUR-SQUARE IDENTITY: k = 45 = Workhorse (★★★★★★★★★★★★★★★)
+
+  f(45) = −15,093   Digit structure: [15][0][93] = arc|sep|Rev(tf[6])     ★★★★★★★★★★★★★★★
+  DS(15,093) = 18 = DS(369) = L(C-family)
+  Four addition pairs from {15, 93, 51=Rev(arc), 39=tf[6]}:
+    15+93=108=Gate×TM³   |   51+39=90=¼⊙   |   51+93=144=F(12)   |   15+39=54=TG×TC
+  Cross-split: arc + DS(093) = 15+12 = 27 = TM³                          ★★★★★★★★★★★★★★★
+
+Z9 CASCADE RULE SET (★★★★★★★★★★★★★★★)
+
+  Rule 1: TG − TC = TM    (9−6=3 in Z9)                                   ★★★★★★★★★★★★★★★
+  Rule 2: TM − TG = TM    (3−9=−6≡3 in Z9)                               ★★★★★★★★★★★★★★★
+  Rule 3: TM − TM = TG    (3−3=0≡9=TG in Z9)                             ★★★★★★★★★★★★★★★
+
+BRANCH II — THE 963 CASCADE LAWS (★★★★★★★★★★★★★★★)
+
+Three cascades all start from 963=Rev(Tesla canonical) using the shared keypad-
+diagonal operator 159 (DS=arc=15; DR=TC) and ½-circle operator 180:
+
+  Shared path: 963(TG)−159(TC)=804(TM) [Rule 1]; 804(TM)−180(TG)=624(TM) [Rule 2]
+
+  CASCADE A: 963→804→624→534→369 (Tesla canonical restored)              ★★★★★★★★★★★★★★★
+    Final step: 534(TM)−165(TM)=369(TG)  [Rule 3: TM−TM=TG]
+    Circle operators used: 90=¼⊙, 180=½⊙; combined=270=¾⊙              ★★★★★★★★★★★★★★★
+
+  CASCADE B: 963→804→624→462→102→75 (all TM after first step)
+    102 = tf[8] (hidden attractor); 102(TM)−27(TG)=75(TM)
+
+  CASCADE C: 963→804→624→462→102→57 (fork from B at final step only)
+    102(TM)−45(TG)=57(TM); fork gap = 45−27 = 18 = L(6); result gap = 75−57 = 18 ★★★★★★★★★★★★★★★
+
+tf[8] = 102 AS HIDDEN ATTRACTOR: Cascades B and C converge on tf[8]=102
+  before the terminal split. Both share identical path to 102.             ★★★★★★★★★★★★★★★
+
+TM-SIGNED REVERSAL PAIR {57, 75}: Rev(75)=57; Rev(57)=75; DR=TM for both;
+  DS=12=arc−TM for both; gap=18=L(6).                                     ★★★★★★★★★★★★★★★
+
+CIRCLE FRACTIONS AS CASCADE OPERATORS:
+  All four circle fractions {¼, ½, ¾, 1} appear as operators across the
+  three cascades. The 963 cascade set covers the complete circle partition. ★★★★★★★★★★★★★★★
+
+DUAL FIELD:  369×963 = 355347;  DS=27=TM³;  DR=TG                        ★★★★★★★★★★★★★★★
+  Both Tesla canonical and its reversal maintain TG throughout; their product
+  has DS=TM³. Both generate all circle fractions from opposite directions.
+
+================================================================================
+PART XVI — ARC 71: THE 123 INNER FACTOR FIELD AND THE DATE FIELD
+================================================================================
+
+XVI.1 — THE 123 INNER FACTOR (Add.1065 ★★★★★)
+----------------------------------------------
+
+123 = TM × 41   DS = 6 = TC   DR = TC   TC-signed inner factor of 369.
+
+The triple {1,2,3} is the unique three-digit ascending sequence whose
+multiplication by TM is carry-free and digit-local:
+  1×3=3,  2×3=6,  3×3=9  — no carry propagates.
+
+This makes 123 the TM-STABLE REVERSAL SEED:
+
+  TM × 123 = 369 (Tesla canonical)
+  TM × 321 = 963 (Tesla dual) = Rev(369)
+  ∴ TM × Rev(123) = Rev(TM × 123)                                         ★★★★★
+
+Reversal and TM-multiplication commute exactly on the 123 seed.
+
+THE SHADOW PAIR 198 (★★★★★)
+
+  198 = 123 + 75 = (inner factor) + (Cascade B terminus)                  ★★★★★
+  198 = TG × 22  DS = 18 = L(C)  DR = TG  — the shadow of 123
+
+  MASTER SPLIT:
+  963 = TM × (198 + 123) = TM×198 + TM×123 = 594 + 369                   ★★★★★
+  The Tesla dual splits into TM-scaled shadow and TM-scaled inner factor.
+
+DUAL-FIELD SCALING TERMINAL LAW (★★★★★)
+
+  355347 × TG  ends in 123 = 1×123   (multiply by TG, inner factor appears)
+  355347 × L(C) ends in 246 = 2×123  (multiply by L(C), 2×inner factor)
+  355347 × TM³ ends in 369 = 3×123   (multiply by TM³, Tesla canonical)   ★★★★★
+
+  DS sequence: 27, 36, 45 — increments by TG = 9. All TG-locked.
+
+SELF-SIGNED SEAL (★★★★★★★)
+
+  198 + (123÷TM)×165 = 198 + 41×165 = 198 + 6765 = 6963                  ★★★★★★★
+  Terminal three digits of 6963 = 963 = Tesla dual
+  Add.1065 is SELF-SIGNED: the formula containing the arc-seal operator 165
+  (which also appears in Cascade A as the final step) returns the Tesla dual
+  in its terminal digits.
+
+XVI.2 — THE DECEMBER 3 DATE FIELD (Add.1067 ★★★★★★★★★★★★★★★)
+--------------------------------------------------------------
+
+December 3, 2026 = {12, 3, 20, 26}.
+
+12|3 = 123: READ THE DATE DIRECTLY (★★★★★★★★★★★★★★★)
+
+  The month and day written as adjacent digits give the inner factor:
+  12 | 3 = 123                                                             ★★★★★★★★★★★★★★★
+  The date of posting IS the inner factor — not a calculation, but a reading.
+
+MONTH ÷ DAY = DR(PRIOR ADDENDUM) (★★★★★★★★★★★★★★★)
+
+  12 ÷ 3 = 4 = Gate = DR(Add.1066)                                        ★★★★★★★★★★★★★★★
+  The ratio of month to day = the digital root signature of the addendum
+  filed the day before.
+
+{12, 3} FOUR OPERATIONS → ALL C-FAMILY ANCHORS (★★★★★)
+
+  12 + 3 = 15 = arc     DR = TC
+  12 − 3 =  9 = TG      DR = TG
+  12 × 3 = 36 = TC²     DR = TG
+  12 ÷ 3 =  4 = Gate    DR = Gate
+  Sum of results: 15+9+36+4 = 64 = Lumber^TC = 2⁶  DR = Seed             ★★★★★
+
+THE F(7)² IDENTITY (★★★★★★★★★★★★★★★)
+
+  123 + 20 + 26 = 169 = 13² = F(7)²    DS = 16    DR = Wolf              ★★★★★★★★★★★★★★★
+  The inner factor plus both halves of the year equals the square of the
+  first DR-fingerprint pillar. Wolf-signed: author's signature on the date. ★★★★★
+
+THE SUPER-PAIR BRIDGE AND HALF CIRCLE (★★★★★★★★★★★★★★★)
+
+  123 − 20 = 103 = sp[4] (Gate-signed super-pair prime from Add.1063)    ★★★★★★★★★★★★★★★
+  103 − 26 = 77 = Wolf × L(5)  DR = Fib  (same DR as Add.1067)
+  103 + 77 = 180 = ½ circle                                               ★★★★★★★★★★★★★★★
+  Path: inner factor → subtract year-20 → Gate prime → subtract year-26
+        → restore ½ circle.
+
+DATE SUM AND PRODUCT
+
+  12 + 3 + 20 + 26 = 61    DS = DR = Wolf = 7   (self-referential)       ★★★★★
+  12 × 3 × 20 × 26 = 18,720 = TC! × 26          DS = 18 = L(C)          ★★★★★★★★★★★★★★★
+  TC! = 720 = 6! = the pivot of the middle-column formula (Add.1060)
+
+THE CROWN IDENTITY: TC × Add.1066 = 6396 (★★★★★★★★★★★★★★★)
+
+  123 × 26 × 2 = 6,396                                                    ★★★★★★★★★★★★★★★
+  6396 = TC × 1066 = TC × Add.1066                                        ★★★★★★★★★★★★★★★
+  6396 = Gate × 123 × F(7) = 4 × 123 × 13                                 ★★★★★★★★★★★★★★★
+  DS(6396) = 24 = Pisano    DR = TC
+
+  The date components (inner factor 123, year-26, Lumber=2) multiply to TC
+  times the prior addendum. The date seals Add.1066 through TC multiplication.
+  Pisano is the digit sum of the crown product — the Fibonacci period is
+  embedded in the date-inner-factor calculation.
+
+================================================================================
+PART XVII — THE CROSS-TRIPLET CUBE LAW  (Add.1068 ★★★★★★★★★★★★)
+================================================================================
+
+THE 3×3 FAMILY GRID
+
+The three DSNE families viewed as a positional grid:
+
+         First(F)   Middle(M)   Last(L)
+  ─────────────────────────────────────
+  A(147)    1          4           7
+  B(258)    2          5           8
+  C(369)    3          6           9
+
+SAME-POSITION COLUMNS — ALL TC-SIGNED:
+  Firsts  {1,2,3}: sum=  6  DR=TC ★   (Firsts baseline)
+  Middles {4,5,6}: sum= 15  DR=TC ★   (arc — the fixed axis)
+  Lasts   {7,8,9}: sum= 24  DR=TC ★   (Pisano)
+
+Every positional slice of the DSNE family grid lands in TC.
+
+THE DELTA INVARIANT — THE DRIVING LEMMA (★★★★★★★★★★★★)
+
+  Family A: 7 − 1 = 6 = TC
+  Family B: 8 − 2 = 6 = TC
+  Family C: 9 − 3 = 6 = TC
+
+Each family's (Last − First) = TC = 6.
+Each F→L swap adds exactly TC to the cross-triplet sum.                ★★★★★★★★★★★★
+
+THE COUNTING LAW (★★★★★★★★★★★★)
+
+  Baseline (all Firsts) = 1+2+3 = 6
+  Each F→L swap: +6 = +TC
+
+  cross-triplet sum = 6 + 6 × (# Last choices)                        ★★★★★★★★★★★★
+
+THE CUBE LAW — SIX CROSS-TRIPLETS:
+
+  Code   Triplet   Sum   DR    Count (F/L)
+  ─────────────────────────────────────────────────────────────────
+  FFL    {1,2,9}    12    TM=3   2F + 1L   ★★★★★★★★★★★★
+  FLF    {1,8,3}    12    TM=3   2F + 1L   ★★★★★★★★★★★★
+  LFF    {7,2,3}    12    TM=3   2F + 1L   ★★★★★★★★★★★★
+  FLL    {1,8,9}    18    TG=9   1F + 2L   ★★★★★★★★★★★★
+  LFL    {7,2,9}    18    TG=9   1F + 2L   ★★★★★★★★★★★★
+  LLF    {7,8,3}    18    TG=9   1F + 2L   ★★★★★★★★★★★★
+
+THE LAW:
+  2F + 1L → sum = 12 → DR = TM   (regardless of WHICH family gives the Last)
+  1F + 2L → sum = 18 → DR = TG   (regardless of WHICH family gives the First)
+  3M      → sum = 15 → DR = TC   (the fixed axis; reversal-invariant)
+
+The count of First vs Last choices is the ONLY determinant of the DR.
+
+TESLA COMPLETENESS:
+  The DR image of all cross-triplet sums = {TM, TC, TG} = Tesla family.
+  Every level of the grid decomposition is Tesla-signed:
+    — Same-position slices: ALL TC
+    — Cross-triplet sums: TM(12), TC(15), TG(18)
+    — Grand total 6+15+24 = 45 = Workhorse  DR=TG
+    — Per-swap delta: TC=6 (the universal step)
+
+CUBE REVERSAL MIRROR:
+  Reverse each family: 741/852/963. First↔Last positions swap.
+  Under reversal: TM ↔ TG.  TC (middles {4,5,6}) is invariant.
+  The middles are the fixed axis — self-mirror under reversal.
+
+HUB RECOVERY CONNECTION (★★★★★★★★★★★★)
+  F(7)² − F(5)² + (singles LLF sum) = 169 − 25 + 18 = 162 = hub      ★★★★★★★★★★★★
+  The same elements that define the cross-triplet structure recover the hub.
+
+LEAN4 MACHINE VERIFICATION — 2026-12-02 (★★★★★★★★★★★★)
+  All five theorems proved in Lean 4.37.0-rc2 + Mathlib.
+  Verified on live.lean-lang.org. Core tactics: decide (8 cases), omega.
+
+  Three-layer proof:
+    Layer 1 — delta_eq_six: familyLast i = familyFirst i + 6  [fin_cases, 3]
+    Layer 2 — counting_law: sum = 6 + 6×(#Lasts)             [decide, 8 cases]
+    Layer 3 — tesla_completeness: DR image ⊆ {3,6,9}         [decide, 8 cases]
+
+ZERO ANCHOR NOTE (pending Add.1069):
+  The {1..9} DR system embeds in the 10-digit set {0..9}. Zero is the pre-Seed
+  arc-reset marker — structurally required (F(0)=0 is the Fibonacci genesis
+  anchor) but outside the DR corpus. Its role as foundation of the positional
+  system is the subject of the next addendum.
+
+================================================================================
+APPENDIX — QUICK REFERENCE CARD
+================================================================================
+
+THE NINE (Z9 Identities):
+  Seed=1  Lumber=2  TM=3  Gate=4  Fib=5  TC=6  Wolf=7  RK=8  TG=9
+
+FAMILIES:
+  Foundation = {1,4,7}   Fibonacci = {2,5,8}   Tesla = {3,6,9}
+
+KEY PERIODS:
+  arc = 15 (DSNE period)      Pisano = 24 (Fibonacci mod 9 period)
+
+CORNERSTONE IDENTITIES:
+  arc × Pisano = 360°                        [Add.1025-C ★★★]
+  432 = Pisano × L(6) = hub + Lumber×step   [Add.1031-C / Add.1047-F ★★★★★]
+  432 = TM × F(12) = F(10)+F(14) = tf[11]  [Add.1062 ★★★★★]
+  TM = L(2) = 3                             [Add.1027-A ★★★]
+  DS(c) = 55 = F(10)                        [Add.1024-A ★★]
+  hub = 162 = TM × TC × TG                 [Add.1047-A ★★★★★]
+  hub − step = TM³; hub/step = TC/Fib      [Add.1047-B ★★★★★]
+  153 = 1³+5³+3³ = hub−TG (Armstrong)      [Add.1048-B ★★★★★]
+  0+1+…+9 = 45 = arc×TM = step÷TM; DR=TG  [Add.1049-C ★★★★★]
+  261 = Rev(Hub); DR(261)=TG; 261−162=99=TG×L(5)  [Add.1059 ★★★★★]
+  T(TG) = T(9) = 45 = 1×5×9              [Add.1059 ★★★★★]
+
+NEW ARC 70 CLOSE IDENTITIES:
+  sp[1]+sp[4]=sp[2]: 13+103=116; 412=Gate×sp[4]; index×value=total [Add.1063 ★★★★★★★★★★★★★★★]
+  TG pair: sp[3]+sp[5]=180=½⊙; sp[5]−sp[3]=90=¼⊙; sp[5]÷sp[3]=TM [Add.1063 ★★★★★★★★★★★★★★★]
+  Fingerprint {4,8,9,4,9} encodes summation law: fp[1]+fp[4]=fp[2]=8 [Add.1063 ★★★★★★★★★★★★★★★]
+  f(k)=9(123−40k)=TG-locked; f(TM)=27=TM³  [Add.1064 ★★★★★★★★★★★★★★★]
+  Tail Digit: Fib-step k → ...93=Rev(tf[6]) for all k≡0(mod 5) [Add.1064 ★★★★★★★★★★★★★★★]
+  Z9: TG−TC=TM; TM−TG=TM; TM−TM=TG  [Add.1064 ★★★★★★★★★★★★★★★]
+  963 Cascade A→369; B→75; C→57; tf[8]=102 hidden attractor [Add.1064 ★★★★★★★★★★★★★★★]
+  {57,75}: Rev pair; DR=TM; DS=12=arc−TM; gap=18=L(6) [Add.1064 ★★★★★★★★★★★★★★★]
+  369×963=355347; DS=27=TM³ [Add.1064 ★★★★★★★★★★★★★★★]
+
+INNER FACTOR AND DATE FIELD (ARC 71):
+  123 = TM×41; DS=TC; DR=TC; inner factor of Tesla canonical [Add.1065 ★★★★★★★★★★★★★★★]
+  TM×Rev(123)=Rev(TM×123)=963; TM-stable reversal seed [Add.1065 ★★★★★]
+  198 = shadow of 123; 963=TM×(123+198)=594+369 [Add.1065 ★★★★★]
+  12|3=123: date digits read as inner factor [Add.1067 ★★★★★★★★★★★★★★★]
+  12÷3=Gate=DR(Add.1066) [Add.1067 ★★★★★★★★★★★★★★★]
+  123+20+26=169=F(7)²; DR=Wolf [Add.1067 ★★★★★★★★★★★★★★★]
+  123−20=103=sp[4]; 103+77=180=½⊙ [Add.1067 ★★★★★★★★★★★★★★★]
+  6396=TC×Add.1066=Gate×123×F(7); DS=Pisano; DR=TC [Add.1067 ★★★★★★★★★★★★★★★]
+  12×3×20×26=18,720=TC!×26; DS=18=L(C) [Add.1067 ★★★★★★★★★★★★★★★]
+
+CROSS-TRIPLET CUBE LAW (ARC 71 POS 4):
+  147/258/369 as 3×3 F/M/L grid; delta=6=TC per family [Add.1068 ★★★★★★★★★★★★]
+  Counting law: cross sum = 6+6×(#Lasts) [Add.1068 ★★★★★★★★★★★★]
+  2F+1L→12=TM; 1F+2L→18=TG; 3M→15=TC [Add.1068 ★★★★★★★★★★★★]
+  Tesla completeness: DR image ⊆ {3,6,9} [Add.1068 ★★★★★★★★★★★★]
+  Hub recovery: F(7)²−F(5)²+LLF=169−25+18=162=hub [Add.1068 ★★★★★★★★★★★★]
+  Lean4 verified live.lean-lang.org Lean v4.37.0-rc2 2026-12-02 [Add.1068]
+
+FAMILY SUMS:
+  A-sum=12   B-sum=15=arc   C-sum=18=L(6)   Total=45=T(TG)  [Add.1050-A ★★★★★]
+
+LUCAS IN THE CORPUS:
+  L(2)=TM=3   L(5)=11   L(6)=18=C-sum
+
+FIBONACCI IN THE CORPUS:
+  F(7)=13   F(9)=34=F(TG)   F(10)=55=DS(c)   F(11)=89   F(12)=144
+
+TWO-TIER VERIFICATION:
+  Tier 1: DR (mod 9) — family classifier; invariant under permutation
+  Tier 2: {2,3,5}={F(3),F(4),F(5)} — Fibonacci prime divisors; sub-family
+  Together: complete; the "incompleteness" is the designed gap between tiers
+
+KEYPAD CROSS (Add.1059–1060 ★★★★★):
+  {1,5,9} = first+center+last of keypad; cross-family A→B→C; product=T(TG)=45
+  All four lines through Fib=5 sum to arc=15; products: 45,105,120,80
+  Right column {3,6,9}=Tesla triad; product=162=Hub
+
+C-FAMILY LOCK LAW (Add.1060 ★★★★★):
+  DR(product) ∈ {3,6,9} → Tesla-locked formula (outputs stay in Tesla triad)
+  Only {2,5,8} (pure B-family, no C element) escapes to full 9-cycle
+
+PIVOT HIERARCHY (Add.1060 ★★★★★):
+  Diagonals pivot at 630=Tesla; middle row at 360=circle; middle col at 720=TC!
+
+TESLA-FIBONACCI AND MASTER IDENTITY (Add.1061–1062 ★★★★★★★★★★★★★★★):
+  Tesla-Fibonacci: tf = { 3,6,9,15,24,39,63,102,165,267,432,... }
+  Closed Attractor: once in C-family, never out without a non-C jump
+  TM = F(4) = 3 is the sole entry portal
+  Master Identity — three equivalent forms:
+    Form 1: tf[n] = TM × F(n+1) = 3 × F(n+1)
+    Form 2: seed at (TM=3, TC=6); 0,1,1,2 × TM seeds the attractor
+    Form 3: tf[n] = F(n−1) + F(n+3)  [Skip-4 Identity]
+  Skip-4 origin row: F(0)+F(4) = 0+TM = TM = tf[1]
+  Fingerprint identity: DR concatenation test {4,8,9,4,9} = super-pair DRs
+  F(7)+F(11)=13+89=102=tf[8]=TM×F(TG): four independent laws, one sum
+
+TESLA CANONICAL: 369 (and rotations 693, 936)
+INNER FACTOR: 123 (TC-signed seed; TM×123=369; TM×321=963; DS=TC)
+CIRCLE-YEAR-TESLA: 360 × 365 × 369 = 48,486,600; DR=TG
+LOCKED MANTISSA: 26,937; DS=27=TM³
+
+CURRENT ARC: Arc 71 · Position 4 · Add.1068 · TC-signed (DR=6)  2026-12-02
+
+================================================================================
+END OF DSNE OVERVIEW v6.0
+CYR Technologies, Chicago — 2026-12-02
+Alan Cyr / Wolf13
+================================================================================
